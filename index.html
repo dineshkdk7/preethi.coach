@@ -3,72 +3,452 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Preethi | Holistic Wellbeing &amp; Nutrition Coaching</title>
-<meta name="description" content="Holistic wellbeing and nutrition coaching in Germany. Coming soon.">
+<title>Preethi Subramanian | Holistic Health &amp; Wellness Coaching in Germany</title>
+<meta name="claude:search" content="Editorial one-page website for a holistic health and wellness coach in Germany. Full-screen autumn photo hero, sections for approach (positive psychology, nutrition, Ayurveda), her story, services, testimonials placeholders, FAQ and a book-a-free-call section. Warm maple red, amber and cream colours with softly falling leaves. A coaching or wellness practice landing page.">
+<meta name="description" content="Holistic health and wellness coaching in Germany, combining positive psychology, nutrition and Ayurvedic lifestyle practices. Sessions in English. Book a free intro call.">
+<meta name="theme-color" content="#22130d">
+<meta property="og:title" content="Preethi Subramanian | Holistic Health &amp; Wellness Coaching">
+<meta property="og:description" content="Nourish your body. Balance your life. Book a free intro call.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="hero.jpg">
 <style>
-  :root { --green:#4f6f52; --sand:#f5efe6; --ink:#2b2b2b; --accent:#c8895a; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body { font-family:Georgia,"Times New Roman",serif; color:var(--ink); background:var(--sand); line-height:1.6; }
-  header { padding:1.2rem 1.5rem; display:flex; justify-content:space-between; align-items:center; max-width:1000px; margin:auto; }
-  .logo { font-size:1.4rem; color:var(--green); font-weight:bold; letter-spacing:.5px; }
-  nav a { margin-left:1.2rem; color:var(--ink); text-decoration:none; font-family:Arial,sans-serif; font-size:.95rem; }
-  .hero { text-align:center; padding:4rem 1.5rem 3.5rem; max-width:760px; margin:auto; }
-  .hero h1 { font-size:2.4rem; color:var(--green); line-height:1.25; margin-bottom:1rem; }
-  .hero p { font-size:1.15rem; margin-bottom:1.8rem; }
-  .btn { display:inline-block; background:var(--green); color:#fff; padding:.85rem 1.8rem; border-radius:30px; text-decoration:none; font-family:Arial,sans-serif; }
-  section { max-width:1000px; margin:auto; padding:3rem 1.5rem; }
-  h2 { color:var(--green); text-align:center; margin-bottom:1.6rem; font-size:1.8rem; }
-  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.2rem; }
-  .card { background:#fff; border-radius:14px; padding:1.5rem; box-shadow:0 2px 8px rgba(0,0,0,.06); }
-  .card h3 { color:var(--accent); margin-bottom:.5rem; }
-  .about { background:#fff; border-radius:14px; padding:2rem; max-width:760px; margin:auto; text-align:center; }
-  .contact { text-align:center; }
-  .contact a { color:var(--green); }
-  footer { text-align:center; padding:2rem 1rem; font-size:.85rem; color:#777; font-family:Arial,sans-serif; }
+  :root{
+    --night:#22130d; --umber:#3b2013; --ink:#2a1810; --muted:#7a6558;
+    --cream:#fbf4e8; --parch:#f3e6d0; --line:#e6d6bd;
+    --maple:#a8452f; --maple-d:#7e2f1d; --amber:#e39a3b;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+    --r:28px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{font-family:var(--sans);color:var(--ink);background:var(--cream);line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased}
+  img{display:block;max-width:100%}
+  a{color:inherit}
+  h1,h2,h3{font-family:var(--serif);font-weight:500;letter-spacing:-.02em;line-height:1.08}
+  .wrap{max-width:1160px;margin:0 auto;padding:0 1.5rem}
+  .eyebrow{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;font-weight:600;color:var(--maple);margin-bottom:1rem}
+  .btn{display:inline-flex;align-items:center;gap:.5rem;padding:1rem 1.9rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:1rem;transition:transform .25s,background .25s,box-shadow .25s;border:0;cursor:pointer}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-amber{background:var(--amber);color:var(--night);box-shadow:0 8px 24px rgba(227,154,59,.35)}
+  .btn-amber:hover{background:#f0aa4d}
+  .btn-maple{background:var(--maple);color:#fff}
+  .btn-maple:hover{background:var(--maple-d)}
+  .btn-ghost{border:1.5px solid rgba(255,255,255,.6);color:#fff;background:transparent}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+
+  /* scroll reveal (only when JS is on) */
+  .js .reveal{opacity:0;transform:translateY(34px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+  .js .reveal.in{opacity:1;transform:none}
+  .js .d1{transition-delay:.12s}.js .d2{transition-delay:.24s}.js .d3{transition-delay:.36s}
+  @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .reveal{opacity:1;transform:none}}
+
+  /* NAV */
+  nav.top{position:fixed;top:0;left:0;right:0;z-index:50;transition:background .4s,box-shadow .4s,color .4s;color:#fff;background:linear-gradient(rgba(34,19,13,.45),transparent)}
+  nav.top.scrolled{background:rgba(251,244,232,.86);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+  .bar{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .brand{font-family:var(--serif);font-size:1.3rem;text-decoration:none;letter-spacing:-.01em}
+  .links{display:flex;align-items:center;gap:1.8rem;font-size:.92rem}
+  .links a{text-decoration:none;opacity:.9}
+  .links a:hover{opacity:1;color:var(--amber)}
+  nav.top.scrolled .links a:hover{color:var(--maple)}
+  .links .pill{background:var(--amber);color:var(--night);padding:.55rem 1.15rem;border-radius:999px;font-weight:600;opacity:1}
+  .links .pill:hover{background:#f0aa4d;color:var(--night)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;align-items:center;color:#fff;overflow:hidden;background:var(--night)}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:62% 30%;transform:scale(1.04)}
+  .hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,rgba(34,19,13,.86) 0%,rgba(34,19,13,.55) 38%,rgba(34,19,13,.08) 68%),linear-gradient(0deg,rgba(34,19,13,.55),transparent 35%)}
+  .hero .wrap{position:relative;z-index:3;padding-top:6rem;padding-bottom:5rem;width:100%}
+  .hero .eyebrow{color:var(--amber)}
+  .hero h1{font-size:clamp(2.6rem,5.2vw,4.6rem);max-width:13ch;margin-bottom:1.4rem}
+  .hero h1 em{font-style:italic;color:var(--amber)}
+  .hero p.lead{font-size:clamp(1.05rem,1.5vw,1.25rem);max-width:30ch;opacity:.92;margin-bottom:2.2rem}
+  .hero .btns{display:flex;gap:.9rem;flex-wrap:wrap}
+  .scrollcue{position:absolute;z-index:3;bottom:1.6rem;left:50%;transform:translateX(-50%);font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;opacity:.7}
+  .scrollcue::after{content:"";display:block;width:1px;height:34px;background:#fff;margin:.6rem auto 0;animation:cue 2s ease-in-out infinite}
+  @keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+  /* falling leaves (hero only) */
+  .leaf{position:absolute;z-index:2;top:-50px;width:22px;height:22px;opacity:.7;animation:fall linear infinite;pointer-events:none}
+  .leaf svg{width:100%;height:100%;display:block;animation:sway ease-in-out infinite alternate}
+  @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+  @keyframes sway{from{transform:translateX(-24px)}to{transform:translateX(24px)}}
+  .leaf:nth-of-type(1){left:48%;animation-duration:17s;animation-delay:-2s}
+  .leaf:nth-of-type(2){left:58%;animation-duration:23s;animation-delay:-9s;width:16px;height:16px}
+  .leaf:nth-of-type(3){left:68%;animation-duration:19s;animation-delay:-5s}
+  .leaf:nth-of-type(4){left:76%;animation-duration:26s;animation-delay:-14s;width:15px;height:15px}
+  .leaf:nth-of-type(5){left:84%;animation-duration:20s;animation-delay:-7s}
+  .leaf:nth-of-type(6){left:91%;animation-duration:24s;animation-delay:-18s;width:18px;height:18px}
+  .leaf:nth-of-type(7){left:38%;animation-duration:28s;animation-delay:-11s;width:14px;height:14px}
+  .leaf:nth-of-type(1) svg{color:#d6492f;animation-duration:4s}
+  .leaf:nth-of-type(2) svg{color:#f0a73b;animation-duration:5s}
+  .leaf:nth-of-type(3) svg{color:#c0392b;animation-duration:6s}
+  .leaf:nth-of-type(4) svg{color:#f3c04c;animation-duration:4.5s}
+  .leaf:nth-of-type(5) svg{color:#e0782a;animation-duration:5.5s}
+  .leaf:nth-of-type(6) svg{color:#d6492f;animation-duration:6.5s}
+  .leaf:nth-of-type(7) svg{color:#f0a73b;animation-duration:4.2s}
+
+  section{padding:7rem 0}
+  .head{text-align:center;max-width:720px;margin:0 auto 4rem}
+  .head h2{font-size:clamp(2.1rem,4.6vw,3.6rem)}
+  .head p{color:var(--muted);margin-top:1.1rem;font-size:1.1rem}
+
+  /* STATEMENT */
+  .statement{padding:9rem 0 7rem;text-align:center}
+  .statement p{font-family:var(--serif);font-size:clamp(1.8rem,4.4vw,3.4rem);line-height:1.22;letter-spacing:-.02em;max-width:20em;margin:0 auto;color:var(--umber)}
+  .statement em{color:var(--maple);font-style:italic}
+
+  /* APPROACH */
+  .approach{background:var(--parch)}
+  .bento{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .tile{background:var(--cream);border-radius:var(--r);padding:2.4rem 2rem 2.2rem;border:1px solid var(--line);position:relative;overflow:hidden;transition:transform .4s,box-shadow .4s}
+  .tile:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(74,36,23,.12)}
+  .tile .num{font-family:var(--serif);font-size:4.2rem;line-height:1;color:var(--amber);opacity:.9;margin-bottom:2.2rem}
+  .tile h3{font-size:1.9rem;margin-bottom:.7rem;color:var(--umber)}
+  .tile p{color:var(--muted);font-size:1rem}
+  .tile.wide{grid-column:1/-1;background:var(--umber);color:var(--cream);display:flex;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between;border:0}
+  .tile.wide h3{color:#fff;margin:0;font-size:clamp(1.5rem,3vw,2.2rem);max-width:18em}
+  .tile.wide p{color:#d9c4a8;max-width:28em}
+
+  /* STORY */
+  .story .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:5rem;align-items:center}
+  .story .photo{position:relative}
+  .story .photo img{border-radius:var(--r);width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 70px rgba(74,36,23,.25)}
+  .story .photo::after{content:"";position:absolute;inset:auto -22px -22px auto;width:60%;height:60%;border:2px solid var(--amber);border-radius:var(--r);z-index:-1}
+  .story h2{font-size:clamp(2.2rem,4.6vw,3.6rem);margin-bottom:1.6rem}
+  .story p{color:#5a4538;margin-bottom:1.2rem;font-size:1.08rem}
+  .edit{background:repeating-linear-gradient(45deg,#fff3d9,#fff3d9 8px,#ffe9bd 8px,#ffe9bd 16px);border:1px dashed var(--amber);border-radius:12px;padding:.6rem .9rem;font-size:.92rem;color:#7a5a1d}
+  .facts{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1.8rem}
+  .facts span{border:1px solid var(--line);background:#fff;border-radius:999px;padding:.45rem 1rem;font-size:.88rem;color:var(--umber)}
+
+  /* MOMENTS */
+  .moments{background:var(--night);color:var(--cream);padding:7rem 0 6rem}
+  .moments blockquote{font-family:var(--serif);font-size:clamp(1.8rem,4.2vw,3.2rem);line-height:1.2;text-align:center;max-width:20em;margin:0 auto 4rem;letter-spacing:-.02em}
+  .moments blockquote em{color:var(--amber)}
+  .strip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.2rem}
+  .strip img{border-radius:var(--r);width:100%;aspect-ratio:4/5;object-fit:cover;transition:transform .6s}
+  .strip div{overflow:hidden;border-radius:var(--r)}
+  .strip div:hover img{transform:scale(1.05)}
+  .strip div:nth-child(2){margin-top:2.5rem}
+
+  /* SERVICES */
+  .sgrid{display:grid;grid-template-columns:repeat(6,1fr);gap:1.2rem}
+  .svc{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:2.2rem;display:flex;flex-direction:column;transition:transform .4s,box-shadow .4s}
+  .svc:hover{transform:translateY(-6px);box-shadow:0 24px 50px rgba(74,36,23,.12)}
+  .svc.a{grid-column:span 4}.svc.b{grid-column:span 2}.svc.c{grid-column:span 6;background:var(--maple);border:0;color:#fff;flex-direction:row;flex-wrap:wrap;gap:2rem;align-items:center;justify-content:space-between}
+  .svc h3{font-size:1.8rem;margin-bottom:.7rem;color:var(--umber)}
+  .svc.c h3{color:#fff}
+  .svc p{color:var(--muted);font-size:1rem}
+  .svc.c p{color:#f6d8c9}
+  .svc ul{list-style:none;margin:1.2rem 0 1.4rem}
+  .svc li{padding:.35rem 0 .35rem 1.6rem;position:relative;font-size:.98rem;color:#5a4538}
+  .svc li::before{content:"";position:absolute;left:0;top:.85rem;width:10px;height:10px;background:var(--amber);border-radius:50% 0 50% 0;transform:rotate(15deg)}
+  .price{margin-top:auto;font-size:.92rem;color:var(--maple);font-weight:600}
+  .svc.c .price{color:#ffd9a0;margin:0}
+  .svc.c .txt{max-width:36em}
+
+  /* PROCESS */
+  .process{background:var(--parch)}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+  .step{padding-top:1.5rem;border-top:2px solid var(--amber)}
+  .step::before{counter-increment:s;content:"0" counter(s);font-family:var(--serif);font-size:1rem;color:var(--maple);letter-spacing:.1em}
+  .step h3{font-size:1.5rem;margin:.6rem 0 .5rem;color:var(--umber)}
+  .step p{color:var(--muted);font-size:.98rem}
+
+  /* TESTIMONIALS */
+  .tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.2rem}
+  .quote{background:#fff;border:1px dashed var(--amber);border-radius:var(--r);padding:2.4rem;position:relative}
+  .quote::before{content:"\201C";font-family:var(--serif);font-size:6rem;line-height:.6;color:var(--amber);opacity:.5;display:block;height:2.4rem}
+  .quote p{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--umber)}
+  .quote small{display:block;margin-top:1.3rem;color:var(--muted);font-size:.9rem}
+
+  /* FAQ */
+  .faq{background:var(--parch)}
+  details{background:var(--cream);border:1px solid var(--line);border-radius:20px;padding:1.3rem 1.6rem;margin:0 auto .8rem;max-width:780px}
+  summary{cursor:pointer;font-weight:600;color:var(--umber);list-style:none;display:flex;justify-content:space-between;gap:1rem}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";font-size:1.5rem;line-height:1;color:var(--maple);transition:transform .3s}
+  details[open] summary::after{transform:rotate(45deg)}
+  details p{margin-top:.9rem;color:var(--muted);font-size:1rem}
+
+  /* CONTACT */
+  .contact{background:var(--night);color:var(--cream);padding:0}
+  .contact .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:4rem;align-items:center;padding-top:7rem;padding-bottom:7rem}
+  .contact h2{font-size:clamp(2.4rem,5vw,4.2rem);margin-bottom:1.4rem}
+  .contact h2 em{color:var(--amber)}
+  .contact p{color:#d9c4a8;max-width:30em;margin-bottom:2rem}
+  .contact .alt{margin-top:1.4rem;font-size:.95rem;color:#b9a284}
+  .contact .alt a{color:var(--amber)}
+  .contact img{border-radius:var(--r);width:100%;aspect-ratio:4/5;object-fit:cover;box-shadow:0 30px 70px rgba(0,0,0,.5)}
+
+  footer{background:#170c07;color:#b9a284;text-align:center;padding:2.6rem 1.5rem;font-size:.85rem}
+  footer p{max-width:720px;margin:.4rem auto}
+  footer a{color:#fff}
+
+  @media(max-width:900px){
+    body{font-size:17px}
+    section{padding:5rem 0}
+    .links a:not(.pill){display:none}
+    .hero{align-items:flex-end}
+    .hero>img{inset:0 0 auto 0;height:68%;object-position:56% 20%;transform:none}
+    .hero::before{background:linear-gradient(0deg,var(--night) 0%,var(--night) 34%,rgba(34,19,13,.55) 52%,rgba(34,19,13,0) 72%)}
+    .hero .wrap{padding-top:0;padding-bottom:3rem}
+    .hero h1{font-size:2.6rem;max-width:12ch;margin-bottom:1rem}
+    .hero p.lead{margin-bottom:1.6rem}
+    .scrollcue{display:none}
+    .bento,.tgrid,.steps{grid-template-columns:1fr}
+    .story .wrap,.contact .wrap{grid-template-columns:1fr;gap:2.5rem}
+    .story .photo::after{display:none}
+    .story .photo img{aspect-ratio:1/1.1}
+    .strip{grid-template-columns:1fr 1fr 1fr;gap:.6rem}
+    .strip div:nth-child(2){margin-top:1.2rem}
+    .sgrid{grid-template-columns:1fr}
+    .svc.a,.svc.b,.svc.c{grid-column:auto}
+    .contact .wrap{padding-top:4.5rem;padding-bottom:4.5rem}
+    .contact .imgcol{order:-1}
+    .contact img{aspect-ratio:1/1;object-position:50% 25%}
+    .statement{padding:6rem 0 4rem}
+  }
 </style>
 </head>
 <body>
+<script>document.documentElement.classList.add('js')</script>
 
-<header>
-  <div class="logo">Preethi</div>
-  <nav>
-    <a href="#about">About</a>
-    <a href="#services">Services</a>
-    <a href="#contact">Contact</a>
-  </nav>
+<!-- maple leaf shape -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="maple" viewBox="0 0 24 24"><path fill="currentColor" d="M12 1l1.8 4.2 3-1.2-.7 4.6 3.4-1.4-1.1 3.6 3.1.6-3.2 3.6 1.6 2.8-5 .2.2 3.6-3.1-.3V23h-2v-3.3l-3.1.3.2-3.6-5-.2 1.6-2.8-3.2-3.6 3.1-.6-1.1-3.6 3.4 1.4-.7-4.6 3 1.2z"/></symbol>
+</svg>
+
+<nav class="top" id="nav">
+  <div class="wrap bar">
+    <a class="brand" href="#top">Preethi Subramanian</a>
+    <div class="links">
+      <a href="#approach">Approach</a>
+      <a href="#story">Story</a>
+      <a href="#services">Services</a>
+      <a href="#faq">FAQ</a>
+      <a class="pill" href="#contact" data-book>Book a call</a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+<!-- HERO -->
+<header class="hero">
+  <img src="hero.jpg" alt="Preethi standing in an autumn garden with red and golden maple trees" width="2000" height="1333" fetchpriority="high">
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <span class="leaf" aria-hidden="true"><svg><use href="#maple"/></svg></span>
+  <div class="wrap">
+    <p class="eyebrow">Holistic health &amp; wellness coaching</p>
+    <h1>Nourish your body. <em>Balance</em> your life.</h1>
+    <p class="lead">Gentle, practical coaching that brings together positive psychology, nutrition and Ayurvedic lifestyle practices. In English, in Germany.</p>
+    <div class="btns">
+      <a class="btn btn-amber" href="#contact" data-book>Book a free intro call</a>
+      <a class="btn btn-ghost" href="#approach">Explore my approach</a>
+    </div>
+  </div>
+  <div class="scrollcue" aria-hidden="true">Scroll</div>
 </header>
 
-<div class="hero">
-  <h1>Nourish your body. Balance your life.</h1>
-  <p>Holistic wellbeing and nutrition coaching, tailored to you. Based in Germany, sessions in English.</p>
-  <a class="btn" href="#contact">Get in touch</a>
-</div>
-
-<section id="about">
-  <h2>About me</h2>
-  <div class="about">
-    <p>Hi, I'm Preethi. I'm training in holistic therapy and nutrition coaching, and I help people build simple, lasting habits around food, rest and daily wellbeing. [Add a short personal story here.]</p>
+<!-- STATEMENT -->
+<section class="statement">
+  <div class="wrap reveal">
+    <p>Lasting wellbeing doesn't come from strict rules. It grows from <em>small, steady changes</em> in how we eat, think, rest and live.</p>
   </div>
 </section>
 
+<!-- APPROACH -->
+<section class="approach" id="approach">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">My approach</p>
+      <h2>Three ideas, one whole person.</h2>
+      <p>A holistic coaching foundation, enriched by three complementary areas.</p>
+    </div>
+    <div class="bento">
+      <article class="tile reveal"><div class="num">01</div><h3>Positive psychology</h3><p>Behaviour change and resilience. Building habits that stay, and the inner strength to keep them.</p></article>
+      <article class="tile reveal d1"><div class="num">02</div><h3>Nutrition</h3><p>Healthy eating habits that fit your life, your culture and your table. No extremes, no guilt.</p></article>
+      <article class="tile reveal d2"><div class="num">03</div><h3>Ayurveda</h3><p>Complementary lifestyle practices from a timeless tradition, such as rhythm, rest and daily rituals.</p></article>
+      <article class="tile wide reveal">
+        <h3>Rooted in a professional holistic health &amp; wellness coaching foundation.</h3>
+        <p>Every session is built around you: your goals, your pace, your everyday life.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- STORY -->
+<section class="story" id="story">
+  <div class="wrap">
+    <div class="photo reveal">
+      <img src="photo.jpg" alt="Portrait of Preethi, smiling gently in an autumn garden" width="800" height="1000" loading="lazy" style="object-position:45% 30%">
+    </div>
+    <div class="reveal d1">
+      <p class="eyebrow">My story</p>
+      <h2>Hi, I'm Preethi.</h2>
+      <p>I come from a background in business development and in project and process management. Today I'm building a new path, helping people feel well in their bodies and in their everyday lives.</p>
+      <p>I believe good health is a daily practice, not a project with a deadline. My coaching is calm, practical and judgement-free, and it brings structure and warmth together.</p>
+      <p class="edit">[EDIT: add 2-3 personal sentences. Why did Preethi choose this path? What moment or experience led her here?]</p>
+      <div class="facts">
+        <span>Based in Germany</span>
+        <span>Sessions in English</span>
+        <span>Online coaching</span>
+        <span>[EDIT: in person, city]</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MOMENTS -->
+<section class="moments">
+  <div class="wrap">
+    <blockquote class="reveal">Small, steady changes grow into a life that feels <em>balanced</em>.</blockquote>
+    <div class="strip">
+      <div class="reveal"><img src="laugh.jpg" alt="Preethi laughing in the autumn garden" width="720" height="900" loading="lazy"></div>
+      <div class="reveal d1"><img src="profile.jpg" alt="Preethi looking upwards, calm and thoughtful" width="720" height="900" loading="lazy"></div>
+      <div class="reveal d2"><img src="smile.jpg" alt="Preethi smiling among the golden leaves" width="720" height="900" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
 <section id="services">
-  <h2>Services</h2>
-  <div class="cards">
-    <div class="card"><h3>Nutrition coaching</h3><p>Personal guidance on balanced, enjoyable eating that fits your life.</p></div>
-    <div class="card"><h3>Holistic wellbeing</h3><p>Support for stress, sleep and routines, with a whole-person approach.</p></div>
-    <div class="card"><h3>Intro call</h3><p>A free 20-minute conversation to see if we're a good fit.</p></div>
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Services</p>
+      <h2>Ways we can work together.</h2>
+      <p>For individuals, groups and organisations.</p>
+    </div>
+    <div class="sgrid">
+      <article class="svc a reveal">
+        <h3>One-to-one coaching</h3>
+        <p>A personal journey, shaped around your goals.</p>
+        <ul>
+          <li>A first conversation to understand you</li>
+          <li>A realistic plan of small, doable steps</li>
+          <li>Regular check-ins for support and accountability</li>
+        </ul>
+        <span class="price">[EDIT: duration and price]</span>
+      </article>
+      <article class="svc b reveal d1">
+        <h3>Workshops</h3>
+        <p>Learn and practise together in a relaxed group, online or in person.</p>
+        <ul>
+          <li>Healthy eating habits</li>
+          <li>Resilience and daily rituals</li>
+        </ul>
+        <span class="price">[EDIT: topics and price]</span>
+      </article>
+      <article class="svc c reveal">
+        <div class="txt">
+          <h3>Corporate health &amp; wellbeing</h3>
+          <p>Employee wellbeing, workplace health promotion and BGM (Betriebliches Gesundheitsmanagement), designed with a business and process background.</p>
+        </div>
+        <span class="price">On request</span>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="contact" class="contact">
-  <h2>Contact</h2>
-  <p>Email: <a href="mailto:hello@preethi.coach">hello@preethi.coach</a></p>
-  <p>[Add phone, Instagram or booking link]</p>
+<!-- PROCESS -->
+<section class="process">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">How it works</p>
+      <h2>Simple, from the very first step.</h2>
+    </div>
+    <div class="steps">
+      <div class="step reveal"><h3>Say hello</h3><p>Book a free 20-minute intro call. No pressure, no obligation.</p></div>
+      <div class="step reveal d1"><h3>Understand you</h3><p>We talk about your goals, habits and what a good day looks like.</p></div>
+      <div class="step reveal d2"><h3>Make a plan</h3><p>Together we shape small, realistic steps that fit your life.</p></div>
+      <div class="step reveal d3"><h3>Grow</h3><p>Regular sessions keep you supported while the changes take root.</p></div>
+    </div>
+  </div>
 </section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="wrap">
+    <div class="head reveal">
+      <p class="eyebrow">Kind words</p>
+      <h2>What clients say.</h2>
+      <p>Testimonials will appear here as the first clients share their experience.</p>
+    </div>
+    <div class="tgrid">
+      <div class="quote reveal"><p>[Your words could be here.]</p><small>[Client name, city]</small></div>
+      <div class="quote reveal d1"><p>[Your words could be here.]</p><small>[Client name, city]</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <div class="head reveal"><p class="eyebrow">Questions</p><h2>Good to know.</h2></div>
+    <div class="reveal">
+      <details><summary>Do you offer sessions in English?</summary><p>Yes. All sessions are available in English. [EDIT: add other languages if you offer them.]</p></details>
+      <details><summary>Are sessions online or in person?</summary><p>Coaching is available online by video call. [EDIT: add in-person options and city, if offered.]</p></details>
+      <details><summary>Is coaching a replacement for medical care?</summary><p>No. Coaching supports general wellbeing and lifestyle habits. It does not diagnose or treat illness, and it does not replace advice from your doctor or therapist.</p></details>
+      <details><summary>What happens in the free intro call?</summary><p>We spend about 20 minutes talking about what you'd like to change and how coaching could help. There's no obligation to continue.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="reveal">
+      <p class="eyebrow" style="color:var(--amber)">Let's begin</p>
+      <h2>Book your free <em>intro call</em>.</h2>
+      <p>Twenty relaxed minutes to talk about your goals and see whether we're a good fit. Autumn is a lovely time to begin something new.</p>
+      <a class="btn btn-amber" href="#" data-book>Book a free intro call</a>
+      <p class="alt">Prefer email? Write to <a href="mailto:hello@preethi.coach">hello@preethi.coach</a> <span style="opacity:.6">[EDIT: confirm address]</span></p>
+    </div>
+    <div class="imgcol reveal d1">
+      <img src="close.jpg" alt="Close portrait of Preethi, calm and confident" width="800" height="1000" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
 
 <footer>
-  &copy; 2026 Preethi. Coaching offers general wellbeing support and does not replace medical advice or treatment.
+  <p>&copy; 2026 Preethi Subramanian. All rights reserved.</p>
+  <p>Coaching supports general wellbeing and does not replace medical advice, diagnosis or treatment.</p>
+  <p><a href="impressum.html">Impressum</a> &middot; <a href="datenschutz.html">Datenschutz</a></p>
 </footer>
 
+<script>
+  // [EDIT] Paste her booking link here (for example a Calendly or Cal.com link). Leave empty to use email instead.
+  var BOOKING_URL = "";
+
+  document.querySelectorAll('[data-book]').forEach(function(a){
+    a.setAttribute('href', BOOKING_URL || 'mailto:hello@preethi.coach?subject=Free%20intro%20call');
+  });
+
+  // nav background after scrolling
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('scrolled', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
+
+  // gentle reveal on scroll
+  var els = document.querySelectorAll('.reveal');
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+    }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+    els.forEach(function(el){ io.observe(el); });
+  } else {
+    els.forEach(function(el){ el.classList.add('in'); });
+  }
+</script>
 </body>
 </html>
